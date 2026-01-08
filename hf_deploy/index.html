@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cat vs Dog Classifier</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 360px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            background: #94a3b8;
+        }
+
+        .bar-container {
+            margin-top: 10px;
+            height: 14px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .bar {
+            height: 100%;
+            width: 0%;
+            background: #22c55e;
+            transition: width 0.4s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>🐱🐶 Cat vs Dog Classifier</h2>
+
+        <input type="file" id="imageInput" accept="image/*" onchange="previewImage()">
+        <img id="preview">
+
+        <button id="predictBtn" onclick="sendImage()">Predict</button>
+
+        <div id="result"></div>
+
+        <div class="bar-container" id="barContainer">
+            <div class="bar" id="confidenceBar"></div>
+        </div>
+    </div>
+
+    <script>
+        function previewImage() {
+            const input = document.getElementById("imageInput");
+            const preview = document.getElementById("preview");
+            const reader = new FileReader();
+            reader.onload = () => {
+                preview.src = reader.result;
+                preview.style.display = "block";
+            };
+            reader.readAsDataURL(input.files[0]);
+        }
+
+        async function sendImage() {
+            const file = document.getElementById("imageInput").files[0];
+            if (!file) return alert("Please select an image.");
+
+            const btn = document.getElementById("predictBtn");
+            btn.disabled = true;
+
+            const formData = new FormData();
+            formData.append("file", file);
+
+            const res = await fetch("/predict", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await res.json();
+
+            document.getElementById("result").innerText =
+                `${data.prediction} (${data.confidence}%)`;
+
+            const bar = document.getElementById("confidenceBar");
+            document.getElementById("barContainer").style.display = "block";
+            bar.style.width = data.confidence + "%";
+
+            btn.disabled = false;
+        }
+    </script>
+
+</body>
+
+</html>
