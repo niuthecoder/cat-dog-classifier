@@ -39,16 +39,3 @@ The model is trained on a **custom dataset of 1,000 images**, runs entirely on *
 
 ---
 
-## 📁 Project Structure
-cat&dog/
-├── backend/
-│ ├── app.py
-│ └── model/
-│ └── cat_dog_mobilenet_cpu.h5
-├── frontend/
-│ └── index.html
-├── src/
-│ ├── train.py
-│ └── evaluate.py
-├── requirements.txt
-└── README.md
