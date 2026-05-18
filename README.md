@@ -1,4 +1,4 @@
-# 🐱🐶 Cat vs Dog Image Classification (CPU-Only, Deployed)
+# 🐱🐶 Cat vs Dog Image Classification 
 
 A high-accuracy **Cat vs Dog image classifier** built using **transfer learning with MobileNetV2**.
 The model is trained on a **custom dataset of 1,000 images**, runs entirely on **CPU**, and is deployed as a **web application**.
