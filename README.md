@@ -8,6 +8,9 @@ The model is trained on a **custom dataset of 1,000 images**, runs entirely on *
 ## 🚀 Demo
 🔗 Live Demo: https://huggingface.co/spaces/niusha22/cat-dog-classifier?logs=container
 
+<img width="1164" height="760" alt="image" src="https://github.com/user-attachments/assets/383d79dc-53a9-4a66-89f9-97403b26db93" />
+
+
 ---
 
 ## 🧠 Model Details
